@@ -2,8 +2,9 @@
 
 ## Communication
 - Réponds en **français**, en **tutoyant**. Sois concis : résultat, ce qui a été testé, limites éventuelles.
-- **Économise les tokens** : le fichier fait ~900 Ko / ~11 000 lignes. Ne le lis jamais en entier.
-  Repère avec `grep -n` (noms ci-dessous), puis lis des plages courtes (`sed -n 'a,bp'`, tronqué avec `cut -c1-200`).
+- **Économise les tokens** : le code fait ~900 Ko / ~11 000 lignes. Ne lis jamais un fichier en entier
+  (surtout `10-thumbs.js`, `13-i18n.js` et `vendor/decimal.js`, aux lignes énormes).
+  Repère avec `grep -n` dans `src/` (noms ci-dessous), puis lis des plages courtes (`sed -n 'a,bp'`, tronqué avec `cut -c1-200`).
   Les numéros de ligne bougent à chaque modification : cherche par nom, pas par numéro.
 - Petite demande claire → fais-la directement. Grosse fonctionnalité → analyse d'abord les risques et les
   décisions à prendre, et demande avant de coder (l'utilisateur préfère renoncer plutôt que multiplier les allers-retours).
@@ -14,25 +15,40 @@
   téléchargée telle quelle (bouton « Télécharger »). Aucune dépendance externe, aucun CDN, aucune requête réseau.
 - WebGL2, 2D + 3D, ~46 fractales, 6 langues (en, fr, es, zh, hi, ar — l'arabe est RTL).
 - Ordre du fichier : `<style>` (CSS) → balisage → `<script>` decimal.js (inline, **ne pas modifier**) → grand `<script>` principal.
-- Version affichée dans le pied de page : `APP_VERSION='AAAA.MM.JJ'` — à mettre à jour à chaque livraison.
+- Version affichée dans le pied de page : `APP_VERSION='AAAA.MM.JJ'` (dans `src/js/01-render-2d.js`) — à mettre à jour à chaque livraison.
 - Le code et ses commentaires sont en anglais ; garde-les (pas de minification du fichier de travail).
 
-## Repères dans le code (à chercher avec grep)
-| Sujet | Noms |
-|---|---|
-| Catalogue | `const FRACTALS=`, `FRACTAL_DEFAULTS`, `TYPE_STYLE`, `fractMeta`, `isCpuFractal`, `isFractal3D` |
-| État, liens, favoris | `state`, `applyState`, `snapshot`, `resetView`, `URL_STATE_DEFAULTS`, `URL_ALIAS_TO_KEY`, `sanitizeStatePatch` |
-| Rendu 2D GPU | `stdSource`, `STD_UNIFORMS`, `setEffU`, `ptSource` (perturbation), `const BLA`, `const AA` |
-| Zoom profond | `const perturb` (`requestBuild`, `maybeRebuild`, `ensureFresh`, `pin`), `usePerturb`, `getZoomCapForCurrentFractal`, `SAFE_MAX_ZOOM` |
-| Itérations | `currentIter`, `autoIter` |
-| Navigation | `Actions.zoomAt` / `zoomAt(world`, `HoldZoom` (clic maintenu), `zoomAnchor`, `positionZoomAnchorAtCenter`, `setupZoomBar`, `historyStack`, `redoStack` |
-| CPU / workers | `buddhaWorkerMain`, `drawBuddhabrotBuffer`, `buddhaSampleCap`, `renderAttractorToCtx`, `createAttractorWorker`, `ATTR_DEFAULTS` |
-| Export | `exportPNG`, `ExportProgress` |
-| Accueil, galerie | `EMBEDDED_THUMBS` (WebP base64), `Thumbs`, `buildHomeStrip`, `buildGallery`, `MINI_DESTINATIONS` (animation), `openSplash` |
-| Visites | `TOUR_STEPS` (visite guidée), `GUIDE_TOUR_STEPS` (guide de l'interface) |
-| Interface | `MiniMap`, `Immersive` (plein écran), menu favoris `favPop` |
-| 3D | `FS3D`, `state3d`, `r3Uniforms`, `U3D_NAMES`, `enterMode3D` |
-| Traductions | `const I18N=`, `LOCALE_PATCHES`, `mergeLocale`, `applyTranslations`, `setLocale` |
+## Sources et assemblage (obligatoire)
+- **On ne modifie que `src/`.** `fractal-explorer.html` est **généré** : ne jamais l'éditer à la main
+  (toute retouche serait écrasée au prochain assemblage).
+- **Après chaque modification de `src/`, lancer `node build.js`** (Node, sans dépendance), puis tester le fichier assemblé.
+  `node build.js --check` signale un fichier assemblé périmé. Commiter `src/` **et** `fractal-explorer.html` ensemble.
+- `src/index.html` : squelette (head, balisage) avec des marqueurs `<!-- @include chemin -->` remplacés par le
+  contenu du fichier (moins un saut de ligne final). L'ordre des marqueurs = l'ordre dans le fichier assemblé.
+- `src/css/main.css`, `src/css/overlay-panels.css` (2ᵉ `<style id="overlayPanelsCss">`), `src/vendor/decimal.js`.
+- `src/js/NN-*.js` : le script principal découpé, **une seule portée globale** (simple concaténation, pas de modules).
+  L'ordre compte (déclarations `const`/`let` utilisées par les fichiers suivants). Un nouveau fichier JS
+  doit être ajouté comme marqueur dans `src/index.html`. Couper/déplacer du code uniquement entre déclarations de premier niveau.
+
+## Repères dans le code (à chercher avec grep dans `src/`)
+| Sujet | Noms | Fichier (`src/js/` sauf mention) |
+|---|---|---|
+| Catalogue | `const FRACTALS=`, `FRACTAL_DEFAULTS`, `TYPE_STYLE`, `fractMeta`, `isCpuFractal`, `isFractal3D` | `02-state-config.js` (`FRACTALS`, `FRACTAL_DEFAULTS`) ; `05-engine.js` (`TYPE_STYLE`, `fractMeta`, `isCpuFractal`, `isFractal3D`) |
+| État, liens, favoris | `state`, `applyState`, `snapshot`, `resetView`, `URL_STATE_DEFAULTS`, `URL_ALIAS_TO_KEY`, `sanitizeStatePatch` | `02-state-config.js` (`state`, `Scheduler`, `Actions`, profils de perf) ; `06-url-state.js` (snapshot, URL, `applyState`) ; `07-render-cpu-workers.js` (`resetView`) ; `09-share-favorites-ui.js` (partage, favoris) |
+| Rendu 2D GPU | `stdSource`, `STD_UNIFORMS`, `setEffU`, `ptSource` (perturbation), `const BLA`, `const AA` | `01-render-2d.js` (shaders, AA, BLA) ; `07-render-cpu-workers.js` (`setEffU`, `render`) |
+| Zoom profond | `const perturb` (`requestBuild`, `maybeRebuild`, `ensureFresh`, `pin`), `usePerturb`, `getZoomCapForCurrentFractal`, `SAFE_MAX_ZOOM` | `01-render-2d.js` (`perturb`) ; `05-engine.js` (`usePerturb`, `getZoomCapForCurrentFractal`) ; `02-state-config.js` (`SAFE_MAX_ZOOM`) |
+| Itérations | `currentIter`, `autoIter` | `05-engine.js` |
+| Navigation | `Actions.zoomAt` / `zoomAt(world`, `HoldZoom` (clic maintenu), `zoomAnchor`, `positionZoomAnchorAtCenter`, `setupZoomBar`, `historyStack`, `redoStack` | `02-state-config.js` (`Actions`, `historyStack`) ; `12-zoom-hud.js` (`zoomAnchor`, `setupZoomBar`) ; `15-bindings.js` (`HoldZoom`) ; `07-render-cpu-workers.js` (`redoStack`) |
+| CPU / workers | `buddhaWorkerMain`, `drawBuddhabrotBuffer`, `buddhaSampleCap`, `renderAttractorToCtx`, `createAttractorWorker`, `ATTR_DEFAULTS` | `07-render-cpu-workers.js` ; `02-state-config.js` (`ATTR_DEFAULTS`) |
+| Export | `exportPNG`, `ExportProgress` | `08-export.js` |
+| Accueil, galerie | `EMBEDDED_THUMBS` (WebP base64), `Thumbs`, `buildHomeStrip`, `buildGallery`, `MINI_DESTINATIONS` (animation), `openSplash` | `10-thumbs.js` (`EMBEDDED_THUMBS`) ; `11-gallery.js` ; `04-home.js` (mini-canvas d'accueil) ; `15-bindings.js` (`openSplash`) |
+| Visites | `TOUR_STEPS` (visite guidée), `GUIDE_TOUR_STEPS` (guide de l'interface) | `16-tour.js` ; `14-interface-guide.js` |
+| Interface | `MiniMap`, `Immersive` (plein écran), menu favoris `favPop` | `09-share-favorites-ui.js` ; `15-bindings.js` (`setupBindings`, modales) ; `03-dom-startup.js` (`$`, démarrage) ; `18-boot.js` (PWA, `bootApp()`, volets) |
+| 3D | `FS3D`, `state3d`, `r3Uniforms`, `U3D_NAMES`, `enterMode3D` | `17-3d.js` ; `05-engine.js` (`enterMode3D`) |
+| Traductions | `const I18N=`, `LOCALE_PATCHES`, `mergeLocale`, `applyTranslations`, `setLocale` | `13-i18n.js` ; `14-interface-guide.js` (`setLocale`) |
+| Styles, balisage | CSS, HTML statique (`data-i18n`…) | `src/css/*.css`, `src/index.html` |
+
+Pour retrouver un nom : `grep -n 'nom' src/js/*.js`.
 
 ## Traductions (obligatoire)
 - Anglais dans `I18N.en`, les 5 autres langues dans `LOCALE_PATCHES` (fusionnées par `mergeLocale`).
@@ -80,10 +96,11 @@ Object.defineProperty(navigator,'hardwareConcurrency',{get:()=>8});   // sinon p
 Object.defineProperty(navigator,'deviceMemory',{get:()=>8});
 localStorage.setItem('fractal-interface-tour-seen-v3','1');            // saute le guide de l'interface
 ```
-- Entrer dans l'explorateur : cliquer `#homeStrip [data-launch="0"]` (Mandelbrot). Images reproductibles : `AA.enabled=false`.
+- Entrer dans l'explorateur : appeler `miniPause()` (sinon l'animation d'accueil sature SwiftShader et le clic expire),
+  puis cliquer `#homeStrip [data-launch="0"]` (Mandelbrot). Images reproductibles : `AA.enabled=false`.
 - Tailles : ordinateur 1400×850 (et 1280 / 1001 pour la barre du haut), téléphone 390×800 avec `hasTouch:true, isMobile:true`.
 - Toujours vérifier : aucune `pageerror` ni erreur console, et une capture d'écran regardée.
-- Après chaque modification : contrôle syntaxique du script principal (acorn). `Event` signalé comme non déclaré est un faux positif.
+- Après chaque modification : `node build.js`, puis contrôle syntaxique du script principal assemblé (acorn). `Event` signalé comme non déclaré est un faux positif.
 - Limites de SwiftShader : pas de jugement possible sur la fluidité, les performances ou le rendu 3D (très lent).
   La perturbation et le zoom profond, eux, se testent bien (mesurer dérive, `perturb.canRender()`, itérations).
 

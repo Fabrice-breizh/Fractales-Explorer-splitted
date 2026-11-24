@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Fractal Explorer</title>
+  <meta name="description" content="Explore interactive 2D and 3D fractals — Mandelbrot, Julia, Buddhabrot, Mandelbulb and more. Works offline.">
+  <meta property="og:title" content="Fractal Explorer">
+  <meta property="og:description" content="Explore interactive 2D and 3D fractals in your browser.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fractal Explorer">
+<link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'&gt;&lt;circle cx='16' cy='16' r='15' fill='%237c6cf8'/&gt;&lt;ellipse cx='14' cy='16' rx='7' ry='9' fill='%23111'/&gt;&lt;circle cx='7.5' cy='16' r='3.5' fill='%23111'/&gt;&lt;/svg&gt;">
+<style>
+<!-- @include css/main.css -->
+</style>
+<style id="overlayPanelsCss">
+<!-- @include css/overlay-panels.css -->
+</style>
+</head>
+<body class="at-home">
+<!-- Standalone HTML file: UI, styles and engines are intentionally monolithic. -->
+
+<!-- ── SPLASH SCREEN ── -->
+<div class="splash" id="splash" style="pointer-events: auto;">
+<div class="language-selector home-language-selector" id="homeLanguageSelector">
+  <button class="btn sm lang-picker-btn" id="homeLangToggle" type="button" title="Language" aria-label="Language" aria-haspopup="listbox" aria-expanded="false">
+    <span class="lang-flag flag-en" aria-hidden="true"></span>
+    <span class="lang-current-name">English</span>
+    <span class="lang-caret" aria-hidden="true">▾</span>
+  </button>
+  <div class="lang-menu" id="homeLangMenu" role="listbox" aria-label="Language selection"></div>
+</div>
+  <div class="splash-box">
+    <svg width="0" height="0" style="position:absolute;left:-9999px;overflow:hidden" aria-hidden="true" focusable="false">
+      
+      <symbol id="icon-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.2"></circle><path d="m15.9 8.1-2.6 5.5-5.2 2.6 2.6-5.2 5.2-2.9Z"></path></symbol>
+      <symbol id="icon-mandelbrot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"></circle><circle cx="6.8" cy="12" r="2.4"></circle><circle cx="17.4" cy="8.4" r="1.15"></circle><circle cx="18.6" cy="15.7" r="1"></circle><circle cx="20.3" cy="5.5" r=".8"></circle><path d="M15.2 12c1.2-2 1.6-3 2.2-3.7"></path><path d="M15.5 12.8c1.5 1.1 2.5 1.7 3 2.2"></path></symbol>
+      <symbol id="icon-bulb" viewBox="0 0 24 24"><path d="M12 4.6 13.8 8l3.8.5-2.8 2.6.8 3.7-3.6-1.9-3.6 1.9.8-3.7-2.8-2.6 3.8-.5L12 4.6Z"></path><path d="M12 8.6c2.7 0 4.8 2.2 4.8 4.8S14.7 18.2 12 18.2 7.2 16.1 7.2 13.4 9.3 8.6 12 8.6Z"></path><path d="M9.4 12.3c.8-1.1 1.6-1.5 2.6-1.5"></path></symbol>
+      <symbol id="icon-multibrot" viewBox="0 0 24 24"><path d="M12 4.2c1.8 2.1 2.4 3.6 2.4 5.1 1.5-.8 3.2-.9 5.4-.3-1.1 2.6-2.2 4.1-3.7 4.9 1.5.8 2.6 2.3 3.7 4.9-2.2.6-3.9.5-5.4-.3 0 1.5-.6 3-2.4 5.1-1.8-2.1-2.4-3.6-2.4-5.1-1.5.8-3.2.9-5.4.3 1.1-2.6 2.2-4.1 3.7-4.9-1.5-.8-2.6-2.3-3.7-4.9 2.2-.6 3.9-.5 5.4.3 0-1.5.6-3 2.4-5.1Z"></path><circle cx="12" cy="12" r="2.2"></circle></symbol>
+      
+      
+      <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v10"></path><path d="m8.3 10.7 3.7 3.7 3.7-3.7"></path><path d="M4.5 18.5h15"></path><path d="M6.5 18.5v1.5"></path><path d="M17.5 18.5v1.5"></path></symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.2"></rect><rect x="14" y="4" width="6" height="6" rx="1.2"></rect><rect x="4" y="14" width="6" height="6" rx="1.2"></rect><rect x="14" y="14" width="6" height="6" rx="1.2"></rect></symbol>
+      
+    </svg>
+    <div class="splash-top-row">
+      <div class="splash-hero">
+        <h1>Fractal Explorer</h1>
+        <p class="sub" data-i18n="ui.exploreInfinity"></p>
+        <p class="hero-lead" id="heroLead"></p>
+        
+      </div>
+            <div class="mini-canvas-wrap">
+        <canvas id="miniCanvas"></canvas>
+        <span class="mini-canvas-label" id="miniCanvasLabel"></span>
+      </div>
+    </div>
+    
+    <div class="splash-main">
+    <div class="splash-cards">
+      <button class="splash-card s-all" id="splashAllBtn">
+        <div class="card-visual"><svg class="icon"><use href="#icon-grid"></use></svg></div>
+        <div class="card-title" id="splashAllTitle" data-i18n="x.allFractalsTitle"></div>
+        <div class="card-desc" id="splashAllDesc"></div>
+        <div class="card-tag" id="splashAllTag" data-i18n="x.fullCatalog"></div>
+      </button>
+      <button class="splash-card s-tour" id="splashTourBtn2">
+        <div class="card-visual"><svg class="icon"><use href="#icon-compass"></use></svg></div>
+        <div class="card-title" id="splashTourTitle2" data-i18n="x.tour"></div>
+        <div class="card-desc" data-i18n="x.tourDesc"></div>
+        <div class="card-tag" id="splashTourCount"></div>
+      </button>
+      <button class="splash-card s-random" id="splashRandomBtn">
+        <div class="card-visual"><svg class="icon"><use href="#icon-multibrot"></use></svg></div>
+        <div class="card-title" id="splashRandomTitle" data-i18n="x.randomFractal"></div>
+        <div class="card-desc" id="splashRandomDesc" data-i18n="x.randomFractalDesc"></div>
+        <div class="card-tag" id="splashRandomTag" data-i18n="x.randomFractalTag"></div>
+      </button>
+      <button class="splash-card s-dl" id="splashDlBtn">
+        <div class="card-visual"><svg class="icon"><use href="#icon-download"></use></svg></div>
+        <div class="card-title" id="splashDlTitle" data-i18n="x.download"></div>
+        <div class="card-desc" id="splashDlDesc" data-i18n="x.downloadHtml"></div>
+        <div class="card-tag" id="splashDlTag" data-i18n="x.offline"></div>
+      </button>
+    </div>
+<!-- A selection of fractals, one click away; filled by buildHomeStrip. -->
+      <div class="home-strip" id="homeStrip"></div>
+    </div>
+    <footer class="splash-mini-footer" id="homeMiniFooter">
+      <span id="homeMiniProjectsText" data-i18n="x.homeMiniProjects"></span>
+      <a class="github-link" id="homeMiniGithubLink" href="https://github.com/Fabrice-breizh/" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span class="support-separator" aria-hidden="true">·</span>
+      <span id="homeMiniCoffeeText" data-i18n="x.homeMiniCoffee"></span>
+      <a class="coffee-link" id="homeMiniCoffeeLink" href="https://buymeacoffee.com/fabricebreizh" target="_blank" rel="noopener noreferrer">Buy me a coffee ☕</a>
+    <span class="support-separator" aria-hidden="true">·</span>
+      <span class="app-version"></span>
+    </footer>
+  </div>
+</div>
+
+<div class="app advanced-ui sb-collapsed" id="appRoot">
+
+
+
+  <aside class="sidebar" id="sidebar">
+    <div class="tabs" id="tabs">
+      <button class="tab" data-tab="home" data-i18n="ui.tabs.home"></button>
+      <button class="tab active" data-tab="settings" data-i18n="ui.tabs.settings"></button>
+      <button class="tab" data-tab="saved"><span data-i18n="ui.tabs.saved"></span> <span id="favCount" style="font-size:10px;opacity:.6"></span></button>
+      
+    </div>
+
+    <div class="tabpanel" data-panel="home">
+      <div class="section">
+        <h3 data-i18n="ui.info"></h3>
+        <div class="info-stack">
+          <div class="info-line"><span class="info-key" data-i18n="ui.zoom"></span><span class="info-val" id="sideZoom">1.00×</span></div>
+          <div class="info-line only-2d"><span class="info-key" data-i18n="ui.real"></span><span class="info-val" id="sideRe">—</span></div>
+          <div class="info-line only-2d"><span class="info-key" data-i18n="ui.imag"></span><span class="info-val" id="sideIm">—</span></div>
+          <div class="info-line only-2d"><span class="info-key" data-i18n="ui.engine"></span><span class="info-val" id="sideEngine">Perturbation</span></div>
+          <div class="info-line" id="infoFpsLine" style="display: none;"><span class="info-key">FPS</span><span class="info-val" id="sideFps"></span></div>
+          <div class="info-line" id="infoResLine" style="display: none;"><span class="info-key" data-i18n="x.resolution"></span><span class="info-val" id="sideRes"></span></div>
+          <div class="info-line only-2d"><span class="info-key" data-i18n="ui.iterations"></span><span class="info-val" id="metric-iter">500</span></div>
+          <div class="info-line"><span class="info-key" data-i18n="ui.effects"></span><div id="activeEffects" class="compact-chips info-effects"></div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 data-i18n="ui.fractal"></h3>
+        <div class="row">
+          <select id="fracType"></select>
+          <div class="muted" id="fractDesc" style="font-size:11px;line-height:1.5"></div>
+          <button class="btn sm" id="sidebarGalleryBtn" style="width:100%;justify-content:center;margin-top:6px" data-i18n="ui.galleryButton"></button>
+        </div>
+      </div>
+      <div class="quick-grid" style="margin-top:10px">
+        <button class="btn primary" id="saveFavBtn" data-i18n="x.addFavorite"></button>
+        <button class="btn" id="resetBtn" data-i18n="ui.resetView"></button>
+      </div>
+      <div class="section">
+        <h3 id="sidebarNavTitle" data-i18n="ui.navigation"></h3>
+        <div class="muted" style="display:grid;gap:7px;font-size:11px">
+          <div id="sidebarNavLine0"><span class="kbd" data-i18n="x.mouseDrag"></span> <span data-i18n="x.navDragText"></span></div>
+          <div id="sidebarNavLine1"><span class="kbd" data-i18n="x.mouseWheel"></span> <span data-i18n="x.navWheelText"></span></div>
+          <div id="sidebarNavLine2"><span class="kbd" data-i18n="x.holdClick"></span> <span data-i18n="x.navHoldText"></span></div>
+          <div id="sidebarNavLine2"><span class="kbd">+</span><span class="kbd">−</span> <span data-i18n="x.navKeyboardText"></span></div>
+          <div id="sidebarNavLine3"><span data-i18n="x.navTabText"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel active" data-panel="settings">
+      <div class="section">
+        <h3 id="depthSettingsTitle" data-i18n="ui.depth"></h3>
+        <div class="label"><span id="iterLabel" data-i18n="ui.iterations"></span><span class="value" id="iterVal">500</span></div>
+        <input type="range" id="iter" min="50" max="12000" step="50" value="500">
+      </div>
+      <div class="section hidden" id="powerSettingsSection">
+        <h3 id="powerSettingsTitle" data-i18n="x.shape"></h3>
+        <div class="row hidden" id="expBlock">
+          <div class="label"><span id="expLabel" data-i18n="x.exponent"></span><span class="value" id="expVal">2.0</span></div>
+          <input type="range" id="multibrotExp" min="20" max="80" step="1" value="20">
+          <div class="muted" id="multibrotHint" style="font-size:11px;line-height:1.45"></div>
+        </div>
+        <div class="row hidden" id="juliaBlock">
+          <div class="label"><span data-i18n="x.realC"></span><span class="value" id="jreVal">-0.74</span></div>
+          <input type="range" id="jre" min="-200" max="200" step="1" value="-74">
+          <div class="label"><span data-i18n="x.imagC"></span><span class="value" id="jimVal">0.12</span></div>
+          <input type="range" id="jim" min="-200" max="200" step="1" value="12">
+          <div class="muted" id="juliaHint" style="font-size:11px;line-height:1.45" data-i18n="x.juliaHint"></div>
+          <div class="preset-grid hidden" id="juliaPresetGrid">
+            <button class="preset julia-classic-only" data-julia="-0.74,0.12"><b data-i18n="juliaPresets.0.0"></b><span data-i18n="juliaPresets.0.1"></span></button>
+            <button class="preset julia-classic-only" data-julia="-0.4,0.6"><b data-i18n="juliaPresets.1.0"></b><span data-i18n="juliaPresets.1.1"></span></button>
+            <button class="preset julia-classic-only" data-julia="0.285,0.01"><b data-i18n="juliaPresets.2.0"></b><span data-i18n="juliaPresets.2.1"></span></button>
+            <button class="preset julia-classic-only" data-julia="-0.7,0.27"><b data-i18n="juliaPresets.3.0"></b><span data-i18n="juliaPresets.3.1"></span></button>
+          </div>
+        </div>
+        <div class="row hidden" id="phoenixBlock">
+          <div class="label"><span id="phoenixLabel" data-i18n="x.phoenix"></span><span class="value" id="phoenixVal">0.50</span></div>
+          <input type="range" id="phoenixP" min="-100" max="100" step="1" value="50">
+        </div>
+        <div class="row hidden" id="attractorBlock">
+          <div class="label"><span data-i18n="x.attrParams"></span></div>
+          <div class="attr-row"><b>a</b><input type="range" id="attrA" min="-300" max="300" step="1"><span class="value" id="attrAVal"></span></div>
+          <div class="attr-row"><b>b</b><input type="range" id="attrB" min="-300" max="300" step="1"><span class="value" id="attrBVal"></span></div>
+          <div class="attr-row"><b>c</b><input type="range" id="attrC" min="-300" max="300" step="1"><span class="value" id="attrCVal"></span></div>
+          <div class="attr-row" id="attrDRow"><b>d</b><input type="range" id="attrD" min="-300" max="300" step="1"><span class="value" id="attrDVal"></span></div>
+          <div class="attr-actions">
+            <button class="btn sm" type="button" id="attrFitBtn" data-i18n="x.attrFit"></button>
+            <button class="btn sm" type="button" id="attrResetBtn" data-i18n="x.attrReset"></button>
+          </div>
+        </div>
+        <div class="row hidden" id="newtonBlock">
+          <div class="label"><span id="newtonLabel" data-i18n="x.newton"></span><span class="value" id="newtonVal">3</span></div>
+          <input type="range" id="newtonDegree" min="3" max="10" step="1" value="3">
+        </div>
+      </div>
+      <div class="section">
+        <h3 id="paletteSettingsTitle" data-i18n="ui.palette"></h3>
+        <div class="row"><select id="palette" style="display:none" tabindex="-1" aria-hidden="true"></select>
+          <div class="pal-swatches" id="palSwatches" role="radiogroup" aria-labelledby="paletteSettingsTitle"></div>
+          <div class="pal-name" id="palName"></div></div>
+        <div class="row">
+          <div class="label"><span id="paletteShiftLabel" data-i18n="ui.shift"></span><span class="value" id="shiftVal">0.00</span></div>
+          <input type="range" id="paletteShift" min="0" max="100" step="1" value="0">
+        </div>
+        <div class="row">
+          <div class="label"><span id="paletteCyclesLabel" data-i18n="ui.cycles"></span><span class="value" id="cycVal">1.0</span></div>
+          <input type="range" id="paletteCycles" min="1" max="30" step="1" value="10">
+        </div>
+        <div class="row">
+          <canvas id="palPreview" width="260" height="14" style="width:100%;height:14px;border-radius:3px;border:1px solid var(--line)"></canvas>
+        </div>
+        <div class="row" id="customPalEditor" style="display:none">
+          <div style="font-size:11px;color:var(--text2);margin-bottom:8px" data-i18n="ui.customPaletteHint"></div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:8px">
+            <div style="text-align:center"><div style="font-size:9px;color:var(--muted);margin-bottom:2px">0%</div><input type="color" id="cp0" value="#00007f" style="width:100%;height:28px;border:1px solid var(--line);border-radius:3px;background:none;cursor:pointer;padding:1px"></div>
+            <div style="text-align:center"><div style="font-size:9px;color:var(--muted);margin-bottom:2px" id="cp1lbl">25%</div><input type="color" id="cp1" value="#0080ff" style="width:100%;height:28px;border:1px solid var(--line);border-radius:3px;background:none;cursor:pointer;padding:1px"></div>
+            <div style="text-align:center"><div style="font-size:9px;color:var(--muted);margin-bottom:2px" id="cp2lbl">50%</div><input type="color" id="cp2" value="#ffffff" style="width:100%;height:28px;border:1px solid var(--line);border-radius:3px;background:none;cursor:pointer;padding:1px"></div>
+            <div style="text-align:center"><div style="font-size:9px;color:var(--muted);margin-bottom:2px" id="cp3lbl">75%</div><input type="color" id="cp3" value="#ff8000" style="width:100%;height:28px;border:1px solid var(--line);border-radius:3px;background:none;cursor:pointer;padding:1px"></div>
+            <div style="text-align:center"><div style="font-size:9px;color:var(--muted);margin-bottom:2px">100%</div><input type="color" id="cp4" value="#7f0000" style="width:100%;height:28px;border:1px solid var(--line);border-radius:3px;background:none;cursor:pointer;padding:1px"></div>
+          </div>
+          <div style="display:grid;gap:4px">
+            <div class="label"><span style="font-size:10px" data-i18n="ui.stop2"></span><span class="value" id="cps1lbl">Pos. stop 3</span></div>
+            <input type="range" id="cps1" min="5" max="45" step="1" value="25">
+            <div class="label"><span style="font-size:10px" data-i18n="ui.stop3"></span><span class="value" id="cps2lbl">50%</span></div>
+            <input type="range" id="cps2" min="15" max="85" step="1" value="50">
+            <div class="label"><span style="font-size:10px" data-i18n="ui.stop4"></span><span class="value" id="cps3lbl">75%</span></div>
+            <input type="range" id="cps3" min="55" max="95" step="1" value="75">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">
+            <button class="btn sm" id="cpPreset1" data-i18n="cpPresets.0"></button>
+            <button class="btn sm" id="cpPreset2" data-i18n="cpPresets.1"></button>
+            <button class="btn sm" id="cpPreset3" data-i18n="cpPresets.2"></button>
+            <button class="btn sm" id="cpPreset4" data-i18n="cpPresets.3"></button>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn sm" id="histEqBtn" style="width:100%;justify-content:center;font-size:11px" data-i18n="ui.autoBalance" data-i18n-title="ui.autoBalanceTitle"></button>
+        </div>
+<label class="switch" id="autoColorRow" data-i18n-title="x.autoColorTitle"><span id="autoColorLabel" data-i18n="x.autoColor"></span><input type="checkbox" id="autoColorChk"></label>
+        <div class="row">
+          <div class="label"><span data-i18n="ui.stylePresets"></span><span class="value style-presets-hint" data-i18n="ui.quickBeauty"></span></div>
+          <div class="preset-grid" id="stylePresetGrid">
+            <button class="preset" data-style-preset="cinema"><b data-i18n="stylePresets.cinema.0"></b><span data-i18n="stylePresets.cinema.1"></span></button>
+            <button class="preset" data-style-preset="glacier"><b data-i18n="stylePresets.glacier.0"></b><span data-i18n="stylePresets.glacier.1"></span></button>
+            <button class="preset" data-style-preset="velours"><b data-i18n="stylePresets.velours.0"></b><span data-i18n="stylePresets.velours.1"></span></button>
+            <button class="preset" data-style-preset="noir"><b data-i18n="stylePresets.noir.0"></b><span data-i18n="stylePresets.noir.1"></span></button>
+            <button class="preset" data-style-preset="volcan"><b data-i18n="stylePresets.volcan.0"></b><span data-i18n="stylePresets.volcan.1"></span></button>
+            <button class="preset" data-style-preset="cristal"><b data-i18n="stylePresets.cristal.0"></b><span data-i18n="stylePresets.cristal.1"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="section">
+        <h3 id="qualitySettingsTitle" data-i18n="ui.quality"></h3>
+        <div class="label" style="margin-bottom:6px">
+          <span id="sidebarProfileLabel" data-i18n="x.desktopProfileLabel"></span>
+        </div>
+        <div id="profileBtnBarSidebar" class="profile-btn-bar" style="margin-bottom:10px"></div>
+        <div class="row">
+          <select id="qualityMode">
+            <option value="progressive" selected="" data-i18n="ui.progressive"></option>
+            <option value="full" data-i18n="ui.full"></option>
+            <option value="fast" data-i18n="ui.fast"></option>
+          </select>
+        </div>
+      </div>
+      <div class="section">
+        <h3 id="effectsSettingsTitle" data-i18n="ui.visualEffects"></h3>
+        <label class="switch"><span data-i18n="ui.relief"></span><input type="checkbox" id="fxNormal"></label>
+        <div id="normalDetails" style="display: none;">
+          <div class="row"><div class="label"><span data-i18n="ui.height"></span><span class="value" id="nheightVal">2.0</span></div><input type="range" id="nheight" min="1" max="80" step="1" value="15"></div>
+          <div class="row"><div class="label"><span data-i18n="ui.lightAngle"></span><span class="value" id="nangleVal">45°</span></div><input type="range" id="nangle" min="0" max="360" step="1" value="45"></div>
+          <div class="row"><div class="label"><span data-i18n="ui.elevation"></span><span class="value" id="nelevVal">45°</span></div><input type="range" id="nelev" min="5" max="90" step="1" value="45"></div>
+          <div class="row"><div class="label"><span data-i18n="ui.specular"></span><span class="value" id="nspecVal">0.40</span></div><input type="range" id="nspec" min="0" max="100" step="1" value="40"></div>
+        </div>
+        <label class="switch"><span data-i18n="ui.halo"></span><input type="checkbox" id="fxDE"></label>
+        <div id="deDetails" style="display: none;">
+          <div class="row"><div class="label"><span data-i18n="ui.thickness"></span><span class="value" id="deVal">1.0</span></div><input type="range" id="deThick" min="1" max="80" step="1" value="10"></div>
+        </div>
+        <label class="switch"><span data-i18n="ui.orbitTraps"></span><input type="checkbox" id="fxTrap"></label>
+        <div id="trapDetails" style="display:none">
+          <div class="row"><select id="trapType"></select></div>
+          <div class="row"><div class="label"><span data-i18n="ui.intensity"></span><span class="value" id="trapIntVal">0.60</span></div><input type="range" id="trapInt" min="0" max="100" step="1" value="60"></div>
+          <div class="row"><div class="label"><span data-i18n="ui.radius"></span><span class="value" id="trapRadVal">1.00</span></div><input type="range" id="trapRad" min="1" max="100" step="1" value="30"></div>
+        </div>
+        <label class="switch"><span data-i18n="ui.orbitStripes"></span><input type="checkbox" id="fxStripe"></label>
+        <div id="stripeDetails" style="display:none">
+          <div class="row"><div class="label"><span data-i18n="ui.frequency"></span><span class="value" id="stripeFVal">1.0</span></div><input type="range" id="stripeF" min="1" max="40" step="1" value="10"></div>
+          <div class="row"><div class="label"><span data-i18n="ui.mix"></span><span class="value" id="stripeMVal">0.50</span></div><input type="range" id="stripeM" min="0" max="100" step="1" value="50"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" data-panel="saved">
+      <div class="section">
+        <h3 data-i18n="ui.favorites"></h3>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px">
+          <input type="text" id="saveName" data-i18n-placeholder="ui.viewNamePlaceholder">
+          <button class="btn primary" id="saveNamedBtn">★</button>
+        </div>
+        <div class="saved-list" id="savedList"></div>
+        <div class="quick-grid" style="margin-top:12px">
+          <button class="btn sm pulse-hint" id="exportFavsBtn" style="justify-content:center" data-i18n="↓ {ui.export}"></button>
+          <button class="btn sm" id="importFavsBtn" style="justify-content:center" data-i18n="↑ {ui.import}"></button>
+        </div>
+        <div class="warning-note" id="favWarningWrap"><span class="warning-icon" aria-hidden="true">⚠</span><span id="favReminderText" data-i18n="x.saveReminder"></span></div>
+        <div class="desktop-fav-note" id="favHintText" data-i18n="x.localStorageHint"></div>
+        <input type="file" id="importFavsFile" accept=".json" style="display:none">
+      </div>
+    </div>
+
+    <div class="tabpanel" data-panel="3d" id="panel3d">
+<span id="fractalBadge3d" style="display:none"></span>
+<select id="fractalType3d" style="display:none" aria-hidden="true" tabindex="-1"></select>
+
+      <div class="section">
+      <h3 data-i18n="d3.params"></h3>
+      <div class="row">
+        <div class="label"><span id="powerLabel3d">Scale</span><span class="value" id="powerVal3d">7.2</span></div>
+        <input type="range" id="power3d" min="2" max="16" step="0.1" value="8">
+      </div>
+      <div class="row">
+        <div class="label"><span id="bailoutLabel3d">Box fold</span><span class="value" id="bailoutVal3d">6.8</span></div>
+        <input type="range" id="bailout3d" min="2" max="16" step="0.1" value="8">
+      </div>
+      <div class="row">
+        <div class="label"><span data-i18n="d3.precision"></span><span class="value" id="epsVal3d">0.00109</span></div>
+        <input type="range" id="epsilon3d" min="1" max="100" value="50">
+      </div>
+      <div class="row">
+        <div class="label"><span data-i18n="d3.maxSteps"></span><span class="value" id="stepsVal3d">80</span></div>
+        <input type="range" id="steps3d" min="32" max="192" step="4" value="180">
+      </div>
+    </div>
+
+    <div class="section">
+      <h3 data-i18n="d3.render"></h3>
+
+      <div class="row">
+        <div class="label"><span data-i18n="d3.brightness"></span><span class="value" id="exposureVal3d">110%</span></div>
+        <input type="range" id="exposure3d" min="20" max="200" value="90">
+      </div>
+      <div class="row">
+        <div class="label"><span data-i18n="d3.glow"></span><span class="value" id="glowVal3d">22%</span></div>
+        <input type="range" id="glow3d" min="0" max="100" value="34">
+      </div>
+      <label class="switch"><span data-i18n="d3.softShadows"></span><input type="checkbox" id="shadows3d" checked=""></label>
+      <label class="switch"><span data-i18n="d3.ao"></span><input type="checkbox" id="ao3d" checked=""></label>
+          </div>
+
+    <div class="section">
+      <h3 data-i18n="d3.camera"></h3>
+      <div class="row">
+        <div class="label"><span data-i18n="d3.fov"></span><span class="value" id="fovVal3d">62°</span></div>
+        <input type="range" id="fov3d" min="20" max="90" value="45">
+      </div>
+      <label class="switch"><span data-i18n="d3.adaptiveRes"></span><input type="checkbox" id="interactiveScale3d" checked=""></label>
+      <div class="row" style="margin-top:6px">
+        <div class="label" style="margin-bottom:6px"><span data-i18n="d3.qualityProfile"></span></div>
+        <div id="profileBtnBar3d" class="profile-btn-bar"></div>
+      </div>
+
+      <label class="switch"><span data-i18n="d3.autoRotate"></span><input type="checkbox" id="autoRotate3d" checked=""></label>
+      <div class="row" style="margin-top:8px">
+        <div class="label"><span data-i18n="d3.rotSpeed"></span><span class="value" id="rotSpeedVal3d">0.3</span></div>
+        <input type="range" id="rotSpeed3d" min="1" max="30" value="3">
+      </div>
+    </div>
+
+    <div class="section">
+      <h3 data-i18n="d3.orbitTrap"></h3>
+      <div class="row">
+        <div class="label"><span data-i18n="d3.trapType"></span></div>
+        <select id="trapType3d">
+          <option value="0" data-i18n="d3.trapClassic"></option>
+          <option value="1" data-i18n="d3.trapSphere"></option>
+          <option value="2" data-i18n="d3.trapPlane"></option>
+          <option value="3" data-i18n="d3.trapAxis"></option>
+          <option value="4" data-i18n="d3.trapCube"></option>
+        </select>
+      </div>
+      <div class="row" id="trapScaleRow3d">
+        <div class="label"><span data-i18n="d3.trapScale"></span><span class="value" id="trapScaleVal3d">1.00</span></div>
+        <input type="range" id="trapScale3d" min="10" max="300" value="100">
+      </div>
+      <label class="switch" style="display:none"><span data-i18n="d3.accumulate"></span><input type="checkbox" id="accumulate3d"></label>
+    </div>
+
+    <div class="section">
+      <h3 data-i18n="d3.actions"></h3>
+      <div style="display:grid;gap:7px">
+        <button class="btn primary" id="resetBtn3d" data-i18n="d3.resetView"></button>
+        <button class="btn" id="presetBtn3d" data-i18n="d3.applyPreset"></button>
+        <button class="btn" id="restartRotateBtn3d" data-i18n="d3.restartRotate"></button>
+      </div>
+    </div>
+
+    <div class="section" style="font-size:11px;color:var(--muted);line-height:1.6">
+      <h3 data-i18n="d3.nav"></h3>
+      <div data-i18n="x.dragOrbit"></div><div data-i18n="x.shiftPan"></div><div data-i18n="x.doubleCenter"></div>
+    
+    </div>
+    </div>
+    <nav class="left-project-footer" data-i18n-aria-label="x.projectLinksLabel">
+      <a class="github-link" id="leftGithubLink" href="https://github.com/Fabrice-breizh/" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="coffee-link" id="leftCoffeeLink" href="https://buymeacoffee.com/fabricebreizh" target="_blank" rel="noopener noreferrer">Buy me a coffee ☕</a>
+      <span class="app-version"></span>
+    </nav>
+</aside>
+
+  <button id="sidebarEdgeToggle">›</button>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="brand">
+        <button class="btn sm mobile-toggle" id="openSidebarBtn" style="order:-2;font-size:15px;padding:6px 12px;flex-shrink:0" data-i18n-title="x.navDrawer">☰</button>
+        <button class="btn sm" id="homeBtn" style="font-size:15px;padding:6px 12px;flex-shrink:0;background:linear-gradient(180deg,#8a7cff,#7260f6);border-color:#8474ff;color:#fff;order:-1" data-i18n-title="x.home">🏠<span class="home-label" data-i18n=" {x.home}"></span></button>
+      </div>
+      <button type="button" id="topFractalName" class="top-fractal-name" data-i18n-title="x.changeFractal"></button>
+      <div class="actions">
+        <button class="btn sm" id="topResetBtn" data-i18n-title="x.resetView" data-i18n-aria-label="x.resetView">⟲</button>
+        <button class="btn sm" id="undoBtn" style="" data-i18n-title="x.undo">↩<span class="toolbar-label undo-label" data-i18n=" {x.undo}"></span></button>
+        <button class="btn sm" id="redoBtn" type="button" disabled data-i18n-title="x.redo" data-i18n-aria-label="x.redo">↪</button>
+        <span class="bar-sep" aria-hidden="true"></span>
+        <button class="btn sm" id="topSaveFavBtn" data-i18n-title="x.topFavoriteTitle" data-i18n-aria-label="x.topFavoriteTitle">+<span class="toolbar-label topfav-label" data-i18n=" {x.topFavorite}"></span> ★</button>
+        <button class="btn sm fav-menu-btn" id="favMenuBtn" type="button" aria-haspopup="true" aria-expanded="false">★ <span data-i18n="ui.favorites"></span> ▾</button>
+        <span class="bar-sep" aria-hidden="true"></span>
+        <button class="btn sm" id="shareBtn" data-i18n-title="x.share"><span class="share-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.2 11l7.6-4.2"></path><path d="M8.2 13l7.6 4.2"></path></svg></span><span class="toolbar-label share-label" data-i18n=" {x.share}"></span></button>
+        <button class="btn sm" id="aideBtn" data-i18n-title="x.help">?<span class="toolbar-label help-label" data-i18n=" {x.helpShort}"></span></button>
+        <button class="btn sm primary" id="exportBtn" data-i18n-title="x.exportPng"><span class="camera-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 6.5 10 4.5h4l1.5 2H18a3 3 0 0 1 3 3v7.2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9.5a3 3 0 0 1 3-3h2.5Z"></path><circle cx="12" cy="13" r="4"></circle><path d="M17.5 9.2h.01"></path></svg></span><span class="toolbar-label export-label" data-i18n="x.exportPng"></span></button>
+        <div class="language-selector" id="languageSelector">
+          <button class="btn sm lang-picker-btn" id="langToggle" type="button" title="Language" aria-label="Language" aria-haspopup="listbox" aria-expanded="false">
+            <span class="lang-flag flag-en" aria-hidden="true"></span>
+            <span class="lang-current-name">English</span>
+            <span class="lang-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language selection"></div>
+        </div>
+        <button class="btn sm" id="fullscreenBtn" data-i18n-title="x.fullscreen">⛶<span class="toolbar-label fullscreen-label" data-i18n=" {x.fullscreen}"></span></button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap" id="canvasWrap" style="overflow: hidden; cursor: crosshair;">
+    <canvas id="glc3d"></canvas>
+    <div class="ss-progress" id="ssProgress3d">
+    <span class="ss-label" data-i18n="x.ssResolution"></span>
+    <div class="ss-track"><div class="ss-fill" id="ssFill3d" style="width:0%"></div></div>
+    <span class="ss-step" id="ssStep3d">45%</span>
+  </div>
+  <div class="buddha-progress" id="buddhaProgress">
+    <span class="bp-label">Buddhabrot</span>
+    <div class="bp-track"><div class="bp-fill" id="buddhaFill" style="width:0%"></div></div>
+    <span class="bp-count" id="buddhaCount">0</span>
+  </div>
+  <div class="buddha-progress" id="exportProgress">
+    <span class="bp-label" id="exportLabel"></span>
+    <div class="bp-track"><div class="bp-fill" id="exportFill" style="width:0%"></div></div>
+    <span class="bp-count" id="exportCount"></span>
+  </div>
+      <canvas id="glc"></canvas>
+      <canvas id="transitionCanvas" aria-hidden="true"></canvas>
+      <canvas id="cpuCanvas" style="display:none"></canvas>
+      <canvas id="selCanvas"></canvas>
+      <div id="computingOverlay" style="position:absolute;left:50%;bottom:18px;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(8,12,18,.78);backdrop-filter:blur(10px);border:1px solid rgba(124,108,248,.28);color:rgb(202,191,255);font-size:12px;font-weight:600;pointer-events:none;z-index:10;letter-spacing:.02em;animation:1.5s ease-in-out infinite pulse;display:none;max-width:calc(100% - 32px);white-space:nowrap;box-shadow:0 6px 22px rgba(0,0,0,.28);"><span id="computingText" data-i18n="ui.computing"></span></div>
+      <style>#computingOverlay{animation:pulse 1.5s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.72}50%{opacity:1}}@media(max-width:720px){#computingOverlay{bottom:14px!important;font-size:11px!important;padding:7px 12px!important}}</style>
+
+      <!-- Mini-map: the whole fractal, with where the view is (shown when zoomed in) -->
+      <button type="button" class="minimap" id="miniMap" hidden data-i18n-title="x.miniMapTitle" data-i18n-aria-label="x.miniMapTitle"><img id="miniMapImg" alt=""><span class="minimap-box" id="miniMapBox"></span><span class="minimap-dot" id="miniMapDot"></span></button>
+      <div class="hud">
+        <div class="hud-left" id="hudInfos" style="display: flex;">
+          <div class="pill only-2d"><strong data-i18n="ui.real"></strong> <span id="hudRe">-0.5000</span></div>
+          <div class="pill only-2d"><strong data-i18n="ui.imag"></strong> <span id="hudIm">0.0000</span></div>
+          <div class="pill pill-zoom"><strong data-i18n="ui.zoom"></strong> <span id="hudZoom">1.00×</span></div>
+        </div>
+        
+      </div>
+      <div class="zoom-btns">
+        <button id="zoomOutBtn" class="" data-i18n-title="x.zoomOutTitle">−</button>
+        <span class="zoom-readout" id="zoomReadout" aria-live="off">1.00×</span>
+        <button id="zoomInBtn" class="" data-i18n-title="x.zoomInTitle">+</button>
+      </div>
+      <div class="zoom-target" id="zoomTarget" style="display:none"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Favourites menu of the top bar (desktop) -->
+<div class="fav-pop" id="favPop" hidden>
+  <div class="fav-pop-head">
+    <h3 id="desktopFavoritesTitle" data-i18n="ui.favorites"></h3>
+    <div class="fav-pop-actions">
+      <button class="btn sm primary" id="favPopAddBtn" data-i18n="+ {x.addFavorite}"></button>
+      <button class="btn sm pulse-hint" id="desktopExportFavsBtn" data-i18n="↓ {ui.export}"></button>
+      <button class="btn sm" id="desktopImportFavsBtn" data-i18n="↑ {ui.import}"></button>
+    </div>
+  </div>
+  <div class="saved-list" id="desktopFavoritesList"></div>
+  <div class="fav-pop-foot">
+    <div class="muted warning-note" id="desktopFavReminderWrap"><span class="warning-icon" aria-hidden="true">⚠</span><span id="desktopFavReminderText" data-i18n="x.saveReminder"></span></div>
+    <div class="desktop-fav-note" id="desktopFavHintText" data-i18n="x.localStorageHint"></div>
+  </div>
+</div>
+<div class="toast-stack" id="toasts"></div>
+<div class="zoom-bar-wrap" id="zoomBarWrap">
+  <div style="position:relative"><div class="zoom-bar-label" id="zoomBarLabel" style="color: var(--accent2);">2.41×</div></div>
+  <div class="zoom-bar-track">
+    <div class="zoom-bar-fill" id="zoomBarFill" style="width: 9.07626%; background: linear-gradient(90deg,var(--accent),var(--accent2));"></div>
+  </div>
+</div>
+<div class="tour-banner" id="tourBanner"><div class="tour-title" id="tourBannerTitle"></div><div class="tour-desc" id="tourBannerDesc"></div><div class="tour-pause-msg" data-i18n="ui.pausedTour"></div><div class="tour-controls"><button id="tourPrevBtn" data-i18n-title="ui.prevStep">◀</button><button id="tourResumeBtn" class="tour-resume" data-i18n="ui.continue"></button><button id="tourNextBtn" data-i18n-title="ui.nextStep">▶</button><button id="tourCloseBtn" data-i18n-title="ui.stopTour">✕</button></div></div>
+
+
+
+<div class="guide-tour" id="guideTour" aria-hidden="true" inert="">
+  <svg id="guideTourSvg" aria-hidden="true" focusable="false"></svg>
+  <canvas class="guide-arrows" id="guideTourArrows" aria-hidden="true"></canvas>
+  <div id="guideTourHighlights"></div>
+  <section class="guide-bubble" id="guideTourBubble" role="dialog" aria-modal="true" aria-labelledby="guideTourTitle" aria-describedby="guideTourText">
+    <button class="guide-close" id="guideTourClose" type="button" aria-label="Close">×</button>
+    <div class="guide-step-count" id="guideTourStepCount">1/4</div>
+    <h2 id="guideTourTitle"></h2>
+    <div id="guideTourText" class="guide-text"></div>
+    <div class="guide-actions">
+      <div class="guide-left">
+        <button class="guide-skip" id="guideTourSkip" type="button">Passer</button>
+      </div>
+      <div class="guide-right">
+        <button class="guide-prev" id="guideTourPrev" type="button">Previous</button>
+        <button class="guide-next" id="guideTourNext" type="button">Suivant</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="exportModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle" tabindex="-1">
+    <h2 data-i18n="ui.exportModalTitle" id="exportModalTitle"></h2>
+    <p data-i18n="ui.exportModalDesc"></p>
+    <p id="exportFullscreenTip" class="muted" style="font-size:11px;margin:4px 0 8px;padding:6px 8px;background:rgba(124,108,248,.1);border-radius:6px;border-left:3px solid rgba(124,108,248,.4)"></p>
+    <div class="modal-grid" id="exportChoices">
+      <button class="export-choice active" data-w="1920" data-h="1080"><strong>HD</strong><div class="muted">1920×1080</div></button>
+      <button class="export-choice" data-w="2560" data-h="1440"><strong>2K</strong><div class="muted">2560×1440</div></button>
+      <button class="export-choice" data-w="3840" data-h="2160"><strong>4K</strong><div class="muted">3840×2160</div></button>
+      <button class="export-choice" data-w="7680" data-h="4320"><strong>8K</strong><div class="muted" data-i18n="7680×4320 ({x.slow})"></div></button>
+      <button class="export-choice" data-w="15360" data-h="8640"><strong>16K</strong><div class="muted" data-i18n="15360×8640 ({x.verySlow})"></div></button>
+      <button class="export-choice" data-w="4096" data-h="4096"><strong>□</strong><div class="muted">4096×4096</div></button>
+      <button class="export-choice" id="exportCustomChoice" data-custom="1" data-w="1920" data-h="1080"><strong data-i18n="x.exportCustomChoice"></strong><div class="muted" id="exportCustomChoiceLabel" data-i18n="x.exportCustomChoiceLabel"></div></button>
+    </div>
+    <div style="margin:10px 0 4px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2)">
+      <div style="font-size:12px;font-weight:600;margin-bottom:8px" data-i18n="x.customResolution"></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <input id="exportCustomW" type="number" min="256" max="16384" step="1" inputmode="numeric" style="width:120px;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text)" data-i18n-placeholder="x.customWidth">
+        <span class="muted">×</span>
+        <input id="exportCustomH" type="number" min="256" max="16384" step="1" inputmode="numeric" style="width:120px;padding:8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--text)" data-i18n-placeholder="x.customHeight">
+        <button class="btn sm" id="exportUseCustomBtn" type="button" data-i18n="x.useCustom"></button>
+      </div>
+      <div id="exportCustomHint" class="muted" style="font-size:11px;margin-top:6px" data-i18n="x.exportCustomHint"></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;margin:10px 0 4px"><label for="exportAA" data-i18n="x.exportAA" style="font-size:12px;white-space:nowrap"></label><select id="exportAA" style="flex:1;width:auto"><option value="1" data-i18n="x.exportAAOff"></option><option value="4" selected="" data-i18n="x.exportAAStd"></option><option value="16" data-i18n="x.exportAAHigh"></option></select></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:10px 0 4px">
+      <input type="checkbox" id="exportWithCoords" autocomplete="off" style="width:14px;height:14px;cursor:pointer">
+      <label for="exportWithCoords" id="exportWithCoordsLabel" style="font-size:12px;cursor:pointer" data-i18n="ui.exportWithCoords"></label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn" id="cancelExportBtn" data-i18n="x.cancel"></button>
+      <button class="btn primary" id="confirmExportBtn" data-i18n="x.export"></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="aideModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aideModalTitle" tabindex="-1">
+    <h2 data-i18n="ui.helpTitle" id="aideModalTitle"></h2>
+    <div class="aide-list">
+      <div class="section"><h3 data-i18n="ui.helpNav"></h3><div class="muted" style="display:grid;gap:7px;font-size:12px">
+        <div><span class="kbd" data-i18n="x.mouseDrag"></span> <span data-i18n="x.helpNavMove"></span></div>
+        <div><span class="kbd" data-i18n="x.mouseWheel"></span> <span data-i18n="x.helpNavWheel"></span></div>
+        <div><span class="kbd" data-i18n="x.holdClick"></span> <span data-i18n="x.helpNavHold"></span></div>
+        <div><span class="kbd" data-i18n="x.shiftDrag"></span> <span data-i18n="x.helpNavBox"></span></div>
+        <div><span class="kbd" data-i18n="x.doubleClick"></span> <span data-i18n="x.helpNavDouble"></span></div>
+      </div></div>
+      <div class="section"><h3 data-i18n="ui.helpShortcuts"></h3><div class="muted" style="display:grid;gap:7px;font-size:12px">
+        <div><span data-i18n="x.shortcutZoom"></span></div>
+        <div><span data-i18n="x.shortcutPan"></span></div>
+        <div><span data-i18n="x.shortcutHome"></span></div>
+        <div><span data-i18n="x.shortcutUndo"></span></div>
+        <div><span data-i18n="x.shortcutTab"></span></div>
+      </div></div>
+    </div>
+    <div class="help-tour-row">
+      <button class="btn" id="replayGuideTourBtn" type="button" data-i18n="x.replayGuide"></button>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:12px">
+      <button class="btn primary" id="closeHelpBtn" data-i18n="x.close"></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="galleryModal">
+  <div class="modal modal-gallery" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle" tabindex="-1">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px">
+      <h2 style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0" data-i18n="ui.allFractals" id="galleryModalTitle"></h2>
+      <input type="search" id="gallerySearch" style="flex:1;min-width:0;max-width:220px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font-size:12px;outline:none" data-i18n-placeholder="x.gallerySearch">
+      <button class="btn sm" id="closeGalleryBtn" style="padding:4px 12px;font-size:16px;line-height:1;flex-shrink:0;background:#c0392b;border-color:#e74c3c;color:#fff" data-i18n="x.close" data-i18n-title="x.close"></button>
+    </div>
+    <div id="galleryContent"></div>
+  </div>
+</div>
+
+<script><!-- @include vendor/decimal.js --></script>
+<script>
+<!-- @include js/01-render-2d.js -->
+<!-- @include js/02-state-config.js -->
+<!-- @include js/03-dom-startup.js -->
+<!-- @include js/04-home.js -->
+<!-- @include js/05-engine.js -->
+<!-- @include js/06-url-state.js -->
+<!-- @include js/07-render-cpu-workers.js -->
+<!-- @include js/08-export.js -->
+<!-- @include js/09-share-favorites-ui.js -->
+<!-- @include js/10-thumbs.js -->
+<!-- @include js/11-gallery.js -->
+<!-- @include js/12-zoom-hud.js -->
+<!-- @include js/13-i18n.js -->
+<!-- @include js/14-interface-guide.js -->
+<!-- @include js/15-bindings.js -->
+<!-- @include js/16-tour.js -->
+<!-- @include js/17-3d.js -->
+<!-- @include js/18-boot.js -->
+</script>
+
+
+</body></html>
