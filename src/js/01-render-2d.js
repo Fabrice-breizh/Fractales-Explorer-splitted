@@ -1,5 +1,9 @@
 // Version shown in the footers: the one place to change at each release.
-const APP_VERSION='2026.11.16';
+const APP_VERSION='2026.11.26';
+// Test mode (?test=1, for automated tests on machines without a GPU): no home
+// animation, no anti-aliasing, no progressive refinement, no performance
+// measurement. Without the parameter it changes nothing.
+const TEST_MODE=(()=>{try{return new URLSearchParams(location.search).get('test')==='1';}catch(e){return false;}})();
 // Pristine copy of the page, captured before any script mutates the DOM
 // (the offline download must not carry runtime state or extension attributes).
 const PRISTINE_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML.replace(/\s+cz-shortcut-listen="[^"]*"/g,'');
@@ -1088,7 +1092,7 @@ function splitTryReuse(kind,W,H,iters,inter){
 // Thin filaments stop turning into noise and edges become smooth. Each pass
 // is rendered in bands (same budget as the band renderer), the picture is
 // refined on screen after every band, and any interaction cancels the job.
-const AA={enabled:true,maxSamples:16,budgetMs:3000,jit:[0,0],prog:null,U:null,half:null};
+const AA={enabled:!TEST_MODE,maxSamples:16,budgetMs:3000,jit:[0,0],prog:null,U:null,half:null};
 const aaAccRT={fbo:null,tex:null,w:0,h:0,lastW:0,lastH:0,half:false};
 const aaOutRT={fbo:null,tex:null,w:0,h:0,lastW:0,lastH:0};
 const aaJob={active:null};
@@ -1460,11 +1464,13 @@ function rtSnapshotCanvas(){
 const GpuTimer={ext:undefined,q:null,active:false,pending:false,pendingInteract:false,frame:0,
   init(){if(this.ext===undefined){try{this.ext=gl&&gl.getExtension('EXT_disjoint_timer_query_webgl2')||null;}catch(e){this.ext=null;}}},
   begin(interacting){
+    if(TEST_MODE)return performance.now();
     this.init();this.frame++;
     if(this.ext&&!this.pending){try{this.q=gl.createQuery();gl.beginQuery(this.ext.TIME_ELAPSED_EXT,this.q);this.active=true;this.pendingInteract=interacting;}catch(e){this.active=false;}}
     return performance.now();
   },
   end(t0,interacting){
+    if(TEST_MODE)return;
     if(this.active){gl.endQuery(this.ext.TIME_ELAPSED_EXT);this.active=false;this.pending=true;return;}
     if(!this.ext&&interacting&&this.frame%3===0){
       const px=new Uint8Array(4);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);

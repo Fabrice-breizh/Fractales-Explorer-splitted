@@ -158,6 +158,65 @@ for(const code in H)if(I18N[code]){const x=I18N[code].x||(I18N[code].x={});[x.ho
   es:['Parámetros del mapa','Reencuadrar','Valores clásicos'],zh:['映射参数','重新取景','经典参数'],
   hi:['मानचित्र के प्राचल','फिर से फ्रेम करें','क्लासिक मान'],ar:['معاملات الخريطة','إعادة التأطير','القيم الكلاسيكية']};
  for(const code in T)if(I18N[code]){const x=I18N[code].x||(I18N[code].x={});[x.attrParams,x.attrFit,x.attrReset]=T[code];}}
+// Missing translations: keys the languages used to inherit in English (found by tests/i18n-check.js).
+// Merged copy-on-write: a section a language inherits is still the English object itself.
+{const F={
+  fr:{ui:{exportMenuNone:'Exporter',exportMenuDone:'Exporter',importDone:'Importer',relief:'Relief (carte de normales)'}},
+  es:{ui:{cancel:'Cancelar',exportPng:'Exportar PNG'},effects:{accumulation:'Acumulación progresiva',normal:'Relieve'},d3:{render:'Renderizado'},
+    x:{autoColor:'Colores adaptados al zoom',autoColorTitle:'En zoom profundo, estira la paleta para evitar el ruido de color',
+      effectUnavailable:'Efecto no disponible para este motor de renderizado.',exportCustomChoice:'Personalizada',exportPng:'Exportar PNG',
+      language:'Idioma: ',no3d:'El renderizado 3D no está disponible en este dispositivo.',
+      perfUltralight2d:'GPU muy limitada — calidad mínima para mantener la fluidez',perfUltralightLabel:'Ultraligero',
+      pinOff:'Fijar el panel (ya no se desvanecerá)',pinOn:'Panel fijado: haz clic para que se desvanezca',saveFailed:'Error al guardar',
+      saveFailedDesc:'El almacenamiento del navegador no está disponible o está lleno. Exporta tus favoritos antes de liberar espacio.',
+      webgl2Needed:'Este fractal requiere WebGL 2.'}},
+  zh:{ui:{cancel:'取消'},effects:{accumulation:'渐进累积'},
+    x:{autoColor:'颜色随缩放自适应',autoColorTitle:'深度缩放时拉伸调色板，避免彩色噪点',effectUnavailable:'此渲染器不支持该效果。',
+      exportPng:'导出 PNG',language:'语言：',no3d:'此设备无法使用 3D 渲染。',perfUltralight2d:'GPU 性能非常有限 — 以最低画质保持流畅',
+      perfUltralightLabel:'超轻量',pinOff:'固定面板（不再自动淡出）',pinOn:'面板已固定：点击可让它自动淡出',saveFailed:'保存失败',
+      saveFailedDesc:'浏览器存储不可用或已满。请先导出收藏，再释放空间。',webgl2Needed:'此分形需要 WebGL 2。'}},
+  ar:{ui:{cancel:'إلغاء'},effects:{accumulation:'تراكم تدريجي',normal:'تضاريس'},
+    x:{autoColor:'ألوان متكيفة مع التكبير',autoColorTitle:'في التكبير العميق، تُمدّ لوحة الألوان لتجنّب التشويش اللوني',
+      effectUnavailable:'هذا التأثير غير متاح لمحرك العرض هذا.',language:'اللغة: ',no3d:'العرض ثلاثي الأبعاد غير متاح على هذا الجهاز.',
+      perfUltralight2d:'معالج رسوميات محدود جدًا — أدنى جودة للحفاظ على السلاسة',perfUltralightLabel:'خفيف جدًا',
+      pinOff:'تثبيت اللوحة (لن تتلاشى بعد الآن)',pinOn:'اللوحة مثبتة: انقر لتتركها تتلاشى',saveFailed:'فشل الحفظ',
+      saveFailedDesc:'تخزين المتصفح غير متاح أو ممتلئ. صدّر مفضلاتك قبل تحرير المساحة.',webgl2Needed:'يتطلب هذا الفركتل WebGL 2.'}},
+  hi:{ui:{cancel:'रद्द करें',exportModalTitle:'PNG एक्सपोर्ट',exportPng:'PNG एक्सपोर्ट करें',fullscreen:'पूर्ण स्क्रीन',trapAxis:'Z अक्ष',trapPlane:'XY तल'},
+    effects:{abSequence:'AB अनुक्रम',accumulation:'क्रमिक संचय',degree:'घात',distance:'दूरी',expShort:'घातांक',fixedC:'स्थिर c',
+      normal:'रिलीफ',orbitTrap:'कक्षा जाल',stripe:'धारियाँ'},
+    saved:{viewThumbnail:'देखें'},
+    guide:{close:'बंद करें',finish:'समाप्त',next:'आगे',prev:'पीछे',skip:'छोड़ें',stepLabel:(i,n)=>`चरण ${i}/${n}`},
+    d3:{accumulate:'क्रमिक गुणवत्ता',actions:'क्रियाएँ',adaptiveRes:'अनुकूली रिज़ॉल्यूशन',ao:'परिवेशी अवरोधन',autoRotate:'स्वतः घुमाव',
+      balanced:'संतुलित',brightness:'चमक',camera:'कैमरा',comfort:'आरामदायक',exposure:'एक्सपोज़र',fog:'कोहरा',fov:'दृश्य क्षेत्र',
+      fractal:'फ्रैक्टल',glow:'आभा',maxSteps:'अधिकतम चरण',nav:'नेविगेशन',orbitTrap:'रंग प्रभाव',palette:'पैलेट',params:'पैरामीटर',
+      pointCentered:'बिंदु केंद्रित',precision:'परिशुद्धता',quality:'गुणवत्ता',qualityProfile:'गुणवत्ता प्रोफ़ाइल',ready:'तैयार',
+      render:'रेंडर',resolution:'रिज़ॉल्यूशन',restartRotate:'⟳ घुमाव फिर शुरू करें',rotSpeed:'घुमाव की गति',softShadows:'कोमल छायाएँ',
+      trapAxis:'Z अक्ष',trapClassic:'क्लासिक',trapCube:'घन',trapPlane:'XY तल',trapScale:'पैमाना',trapSphere:'गोला',trapType:'मोड',
+      viewReset:'दृश्य रीसेट'},
+    x:{autoColor:'ज़ूम के अनुसार रंग',autoColorTitle:'गहरे ज़ूम में, रंगीन शोर से बचने के लिए पैलेट को फैलाता है',
+      cardRecommended:'★ अनुशंसित',currentFractalPrefix:'वर्तमान फ्रैक्टल: ',customHeight:'ऊँचाई',customResolution:'कस्टम रिज़ॉल्यूशन',
+      customWidth:'चौड़ाई',desktopProfileLabel:'प्रदर्शन प्रोफ़ाइल',doubleClick:'डबल-क्लिक',download:'डाउनलोड',
+      dragOrbit:'खींचें: परिक्रमा · व्हील: ज़ूम',effectUnavailable:'यह प्रभाव इस रेंडरर के लिए उपलब्ध नहीं है।',exponent:'घातांक',
+      export3dTitle:'3D एक्सपोर्ट',exportAA:'एंटी-एलियासिंग',exportAAStd:'मानक (4 पास)',exportCustomChoice:'कस्टम',export:'एक्सपोर्ट',
+      exportPng:'PNG एक्सपोर्ट करें',exportRendering:'रेंडर हो रहा है',fullscreen:'पूर्ण स्क्रीन',helpNavBox:'बॉक्स ज़ूम',helpShort:'मदद',
+      home:'होम',imagC:'काल्पनिक c स्थिरांक',import:'इंपोर्ट',
+      labels3d:{box:'बॉक्स फ़ोल्ड',power:'घात',scale:'पैमाना',size:'आकार',spacing:'अंतराल'},
+      language:'भाषा: ',mandelbrotCardTag:'अनंत ज़ूम',mandelbulbCardTag:'जैविक आयतन',mouseDrag:'खींचें',mouseWheel:'व्हील',
+      navDragText:'खिसकाएँ · Shift+खींचें: बॉक्स ज़ूम',navDrawer:'मेनू',navKeyboardText:'ज़ूम · ←→↑↓ खिसकाएँ · Home: रीसेट',
+      navTabText:'P पैनल · H मदद',navWheelText:'ज़ूम · डबल-क्लिक: ×2 ज़ूम',newton:'न्यूटन घात',
+      no3d:'इस डिवाइस पर 3D रेंडरिंग उपलब्ध नहीं है।',noAdditionalEffects:'कोई अतिरिक्त प्रभाव नहीं',offline:'ऑफ़लाइन प्रति',
+      perfUltralight2d:'बहुत सीमित GPU — सहज रहने के लिए न्यूनतम गुणवत्ता',perfUltralightLabel:'अति-हल्का',phoenix:'फ़ीनिक्स स्मृति',
+      pinOff:'पैनल पिन करें (यह अब फीका नहीं होगा)',pinOn:'पैनल पिन है: फीका होने देने के लिए क्लिक करें',
+      projectLinksLabel:'प्रोजेक्ट लिंक',pwaShortName:'फ्रैक्टल',randomFractal:'यादृच्छिक फ्रैक्टल',randomFractalTag:'त्वरित खोज',
+      ready:'तैयार',realC:'वास्तविक c स्थिरांक',resolution:'रिज़ॉल्यूशन',saveFailed:'सहेजना विफल',
+      saveFailedDesc:'ब्राउज़र स्टोरेज उपलब्ध नहीं है या भरा हुआ है। जगह खाली करने से पहले अपने पसंदीदा एक्सपोर्ट करें।',
+      shape:'फ्रैक्टल आकार',shiftDrag:'Shift+खींचें',shiftPan:'Shift+खींचें: खिसकाएँ',shortcutHome:'Home: डिफ़ॉल्ट दृश्य',
+      shortcutPan:'←→↑↓ खिसकाएँ',shortcutTab:'P पैनल · H मदद',shortcutZoom:'+ / − कीबोर्ड ज़ूम',slow:'धीमा',ssResolution:'रिज़ॉल्यूशन',
+      tour:'निर्देशित भ्रमण',undo:'पूर्ववत करें',useCustom:'उपयोग करें',verySlow:'बहुत धीमा',viewThumbnail:'देखें',
+      webgl2Needed:'इस फ्रैक्टल के लिए WebGL 2 आवश्यक है।',zoomInTitle:'ज़ूम +',zoomOutTitle:'ज़ूम −'}}};
+ const plain=o=>o&&typeof o==='object'&&!Array.isArray(o);
+ const fill=(dst,src)=>{for(const k in src){if(plain(src[k])){dst[k]=plain(dst[k])?{...dst[k]}:{};fill(dst[k],src[k]);}else dst[k]=src[k];}};
+ for(const code in F)if(I18N[code])fill(I18N[code],F[code]);}
 const I18N_EXTRA={};
 for(const code in I18N) I18N_EXTRA[code]=I18N[code].x;
 let TOUR_BASE=[];

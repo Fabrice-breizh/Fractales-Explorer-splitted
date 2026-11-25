@@ -432,7 +432,7 @@ const BENCH2D={running:false,done:false};
 // timers to 1 ms). Settings are then computed from it, not guessed.
 function gipsToProfile(g){return g<0.3?'ultralight':g<1.5?'comfort':g<15?'balanced':'quality';}
 function _runBench2d(){
-  if(BENCH2D.done||BENCH2D.running) return;
+  if(TEST_MODE||BENCH2D.done||BENCH2D.running) return;
   if(!gl||glLost||runtimeProfile.name==='legacy'||(gl.isContextLost&&gl.isContextLost())) return;
   BENCH2D.running=true;
   let ok=false;

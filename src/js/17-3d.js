@@ -33,7 +33,7 @@ const SS_CTRL={
   fastCount: 0,
   SLOW_THRESH: 5,
   FAST_THRESH: 25,
-  benchDone: false,  // calibration benchmark completed?
+  benchDone: TEST_MODE,  // calibration benchmark completed?
   benchFrames: 0,    // accumulated benchmark frames
   benchTotalMs: 0,   // accumulated total time
   BENCH_FRAMES: 12,  // frames pour le benchmark
@@ -598,7 +598,7 @@ function _ssInitFromProfile(){
   // Start conservatively: the benchmark calibrates afterward
   SS_CTRL.targetMs=50;
   SS_CTRL.maxStep=1; // max native at startup, increases after benchmark
-  SS_CTRL.benchDone=false;
+  SS_CTRL.benchDone=TEST_MODE; // test mode: no 3D benchmark
   SS_CTRL.benchFrames=0;
   SS_CTRL.benchTotalMs=0;
   // Load a saved profile if available
@@ -858,7 +858,7 @@ function r3RestLevel(){
   }
 }
 function r3RestStart(){
-  const cap=_ssMaxStep();
+  const cap=TEST_MODE?0:_ssMaxStep(); // test mode: first level only, no refinement
   let k=Math.min(1,cap);
   const d=r3Dims(SS_STEPS[k]);
   // The last moving frame may already be this exact image at this exact size.

@@ -419,6 +419,7 @@ function miniPause() {
   if (miniState.raf) { cancelAnimationFrame(miniState.raf); miniState.raf = null; }
 }
 function miniResume() {
+  if (TEST_MODE) return;   // no home animation in test mode
   if (!miniState.running) { miniInit(); return; }
   if(!miniState.paused && miniState.raf) return;
   miniState.paused = false;
